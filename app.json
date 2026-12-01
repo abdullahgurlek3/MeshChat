@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "MeshChat",
+    "slug": "meshchat",
+    "version": "0.1.0",
+    "ios": {
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "MeshChat uses Bluetooth to discover nearby rooms and chat offline.",
+        "NSBluetoothPeripheralUsageDescription": "MeshChat uses Bluetooth to advertise chat rooms to nearby peers."
+      }
+    },
+    "android": {
+      "permissions": [
+        "BLUETOOTH_SCAN",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_ADVERTISE",
+        "ACCESS_FINE_LOCATION"
+      ]
+    }
+  }
+}
