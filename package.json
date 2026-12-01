@@ -10,7 +10,8 @@
   "dependencies": {
     "expo": "^58.1.0",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-native": "0.88.1",
+    "react-native-ble-plx": "^3.5.1"
   },
   "devDependencies": {
     "@types/jest": "^29.5.14",
