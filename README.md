@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/icon.png" alt="MeshChat Logo" width="96" />
+  <img src="./assets/icon.png" alt="MeshChat Logo" width="180" />
 </p>
 
 # MeshChat
