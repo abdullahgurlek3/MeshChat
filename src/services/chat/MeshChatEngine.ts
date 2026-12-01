@@ -45,4 +45,38 @@ export class MeshChatEngine {
     this.seen.add(pkt.id);
     await this.transport.broadcast(pkt);
   }
+  async requestHistory(roomId: string): Promise<void> {
+    const knownIds = (this.messages.get(roomId) ?? []).map((m) => m.id);
+    await this.sendPacket('HISTORY_REQ', JSON.stringify({ roomId, knownIds }));
+  }
+  async shareHistory(roomId: string): Promise<void> {
+    const msgs = this.messages.get(roomId) ?? [];
+    await this.sendPacket('HISTORY_RES', JSON.stringify({ roomId, messages: msgs }));
+  }
+  addMessage(msg: ChatMessage): boolean {
+    const list = this.messages.get(msg.roomId) ?? [];
+    if (list.some((m) => m.id === msg.id)) return false;
+    this.messages.set(msg.roomId, [...list, msg].sort((a, b) => a.timestamp - b.timestamp));
+    this.notify();
+    return true;
+  }
+  private async handlePacket(pkt: MeshPacket): Promise<void> {
+    if (this.seen.has(pkt.id)) return;
+    this.seen.add(pkt.id);
+    if (pkt.type === 'ROOM_ANNOUNCE') {
+      const room = JSON.parse(pkt.payload) as Room;
+      this.rooms.set(room.id, room);
+      this.notify();
+    } else if (pkt.type === 'CHAT_MSG') {
+      this.addMessage(JSON.parse(pkt.payload) as ChatMessage);
+    } else if (pkt.type === 'HISTORY_REQ') {
+      const { roomId, knownIds } = JSON.parse(pkt.payload) as { roomId: string; knownIds: string[] };
+      const missing = (this.messages.get(roomId) ?? []).filter((m) => !knownIds.includes(m.id));
+      if (missing.length) await this.sendPacket('HISTORY_RES', JSON.stringify({ roomId, messages: missing }));
+    } else if (pkt.type === 'HISTORY_RES') {
+      const { messages } = JSON.parse(pkt.payload) as { messages: ChatMessage[] };
+      messages.forEach((m) => this.addMessage(m));
+    }
+    if (pkt.ttl > 1) await this.transport.broadcast({ ...pkt, ttl: pkt.ttl - 1 });
+  }
 }
