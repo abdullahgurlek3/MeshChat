@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, FlatList, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Button, FlatList, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useChat } from '../context/ChatContext';
 import { Room } from '../types/chat';
 
@@ -17,7 +17,10 @@ export const RoomsScreen: React.FC<{ onSelect: (r: Room) => void }> = ({ onSelec
   return (
     <View style={s.container}>
       <View style={s.row}>
-        <Text style={s.title}>MeshChat ({peers.length} peers)</Text>
+        <View style={s.brand}>
+          <Image source={require('../../assets/icon.png')} style={s.logo} />
+          <Text style={s.title}>MeshChat ({peers.length} peers)</Text>
+        </View>
         <Button title={mode === 'mock' ? 'Mode: Sim' : 'Mode: BLE'} onPress={() => setMode(mode === 'mock' ? 'ble' : 'mock')} />
       </View>
       <View style={s.row}>
@@ -41,6 +44,8 @@ export const RoomsScreen: React.FC<{ onSelect: (r: Room) => void }> = ({ onSelec
 const s = StyleSheet.create({
   container: { flex: 1, padding: 16, gap: 12 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  logo: { width: 32, height: 32, borderRadius: 8 },
   title: { fontSize: 20, fontWeight: '700' },
   input: { flex: 1, borderWidth: 1, borderColor: '#ccc', borderRadius: 8, padding: 8 },
   card: { padding: 14, borderRadius: 10, backgroundColor: '#f2f4f7', marginBottom: 8 },
