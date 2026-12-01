@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/icon.png" alt="MeshChat Logo" width="96" />
+</p>
+
 # MeshChat
 
 Cross-platform mobile chat app (React Native + Expo + TypeScript) for offline **Bluetooth Low Energy (BLE)** messaging, **room creation**, and **post-chat history sharing**.
